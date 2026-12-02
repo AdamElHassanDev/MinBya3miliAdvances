@@ -1,2 +1,8 @@
-
-/API/bin/
+node_modules/
+.idea/
+.env
+API/build/
+ServerFiles/ServerImages/
+*.sql
+!APP/myapp/schema.sql
+.DS_Store

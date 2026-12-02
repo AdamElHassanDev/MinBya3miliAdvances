@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"os"
 	"time"
 )
 
@@ -31,7 +32,7 @@ func ReverseGeocode(lat, lon float64) (string, string, error) {
 	<-ticker.C
 
 	// Your API key
-	apiKey := "REDACTED" // Replace with your actual API key
+	apiKey := os.Getenv("GEOCODE_API_KEY") // key for geocode.maps.co, set in API/.env
 
 	// Construct the request URL with the API key
 	reqURL := fmt.Sprintf("https://geocode.maps.co/reverse?lat=%f&lon=%f&api_key=%s", lat, lon, apiKey)
